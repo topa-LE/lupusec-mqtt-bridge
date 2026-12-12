@@ -165,12 +165,23 @@ Production validation and GitHub release publication are pending.
 
 ## Credits & License
 
-Based on [CyberDNS/Lupusec2Mqtt](https://github.com/CyberDNS/Lupusec2Mqtt).
-
-Original copyright (c) 2019 David Ney.
-
-Distributed under the [MIT License](LICENSE).
-
-This project is independent and is not an official product of LUPUS Electronics.
-
-[Back to navigation](#navigation)
+<table width="837">
+<tr>
+<td width="418" align="center">
+<a href="https://github.com/CyberDNS/Lupusec2Mqtt/blob/master/LICENSE"><img src="docs/assets/readme/footer-original.svg" width="418" alt="Original project and MIT license - David Ney"/></a>
+</td>
+<td width="419" align="center">
+<a href="LICENSE"><img src="docs/assets/readme/footer-license.svg" width="419" alt="LUPUSEC MQTT Bridge MIT license"/></a>
+</td>
+</tr>
+<tr>
+<td colspan="2" align="center">
+<img src="docs/assets/readme/footer-closing.svg" width="837" alt="Developed with love by topa-LE - Version 1.0.1"/>
+</td>
+</tr>
+<tr>
+<td colspan="2" align="left">
+<a href="#navigation">↑ Back to navigation</a>
+</td>
+</tr>
+</table>

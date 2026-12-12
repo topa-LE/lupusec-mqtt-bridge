@@ -380,24 +380,26 @@ not a replacement for the alarm system itself.
 
 ## Credits and License
 
-Based on
-[CyberDNS/Lupusec2Mqtt](https://github.com/CyberDNS/Lupusec2Mqtt).
-
-The original MIT license and copyright notice are
-preserved in [LICENSE](../LICENSE).
-
-Project repository:
-[topa-LE/lupusec-mqtt-bridge](https://github.com/topa-LE/lupusec-mqtt-bridge).
-
-This is an independent integration project.
-
----
-
-<p align="center">
-  <a href="#navigation">Back to navigation</a>
-  &nbsp; | &nbsp;
-  <a href="../README.md">Project repository</a>
-</p>
+<table width="1012">
+<tr>
+<td width="506" align="center">
+<a href="https://github.com/CyberDNS/Lupusec2Mqtt/blob/master/LICENSE"><img src="assets/svg/footer-original.svg" width="506" alt="Original project and MIT license - David Ney"/></a>
+</td>
+<td width="506" align="center">
+<a href="../LICENSE"><img src="assets/svg/footer-license.svg" width="506" alt="LUPUSEC MQTT Bridge MIT license"/></a>
+</td>
+</tr>
+<tr>
+<td colspan="2" align="center">
+<img src="assets/svg/footer-closing.svg" width="1012" alt="Developed with love by topa-LE - Version 1.0.1"/>
+</td>
+</tr>
+<tr>
+<td colspan="2" align="left">
+<a href="#navigation">↑ Back to navigation</a>
+</td>
+</tr>
+</table>
 
 ## Release 1.0.1 Validation
 

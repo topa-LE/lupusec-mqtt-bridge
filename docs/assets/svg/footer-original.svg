@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="506" height="92" viewBox="0 0 506 92" font-family="Arial, sans-serif">
+
+<rect x="1" y="1" width="504" height="90"
+ rx="8" fill="#343A44" stroke="#41464E"/>
+<g transform="translate(18 24)" stroke="#528BC4"
+ stroke-width="2" fill="none" stroke-linejoin="round">
+<circle cx="4" cy="3" r="3"/><circle cx="4" cy="25" r="3"/><circle cx="22" cy="3" r="3"/><path d="M4 6V22 M22 6V10Q22 17 4 17"/>
+</g>
+<text x="60" y="27" font-size="16"
+ font-weight="bold" fill="#E1E6EB">Original Project</text>
+<text x="60" y="49" font-size="13"
+ fill="#528BC4">CyberDNS / Lupusec2Mqtt ↗</text>
+<text x="60" y="71" font-size="11"
+ fill="#AAB4BF">© 2019 David Ney · Original MIT License</text>
+
+</svg>

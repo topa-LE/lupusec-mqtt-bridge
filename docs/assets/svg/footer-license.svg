@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="506" height="92" viewBox="0 0 506 92" font-family="Arial, sans-serif">
+
+<rect x="1" y="1" width="504" height="90"
+ rx="8" fill="#343A44" stroke="#41464E"/>
+<g transform="translate(18 24)" stroke="#42B58C"
+ stroke-width="2" fill="none" stroke-linejoin="round">
+<path d="M13 0L25 5V15Q25 23 13 29Q1 23 1 15V5Z"/><path d="M7 14L11 18L20 9"/>
+</g>
+<text x="60" y="27" font-size="16"
+ font-weight="bold" fill="#E1E6EB">Open Source License</text>
+<text x="60" y="49" font-size="13"
+ fill="#42B58C">MIT License ↗</text>
+<text x="60" y="71" font-size="11"
+ fill="#AAB4BF">LUPUSEC MQTT Bridge · topa-LE</text>
+
+</svg>

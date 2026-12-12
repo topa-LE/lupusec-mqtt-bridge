@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1012" height="94" viewBox="0 0 1012 94" font-family="Arial, sans-serif">
+
+<rect x="1" y="1" width="1010" height="92"
+ rx="8" fill="#282D34" stroke="#41464E"/>
+<text x="506.0" y="25" font-size="12"
+ text-anchor="middle" fill="#AAB4BF">
+Independent community project · Not affiliated with LUPUS Electronics
+</text>
+<path d="M16 40H996" stroke="#41464E"/>
+<text x="506.0" y="70" font-size="14"
+ text-anchor="middle" fill="#E1E6EB">
+Developed with <tspan fill="#E06C75" font-size="19">♥</tspan>
+ by <tspan font-weight="bold">topa-LE</tspan>
+</text>
+<text x="996" y="70" font-size="12"
+ text-anchor="end" fill="#AAB4BF">Version 1.0.1</text>
+
+</svg>
