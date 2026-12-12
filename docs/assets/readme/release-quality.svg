@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="837" height="127" viewBox="0 0 837 127">
+<rect x="1" y="1" width="835" height="125" rx="12" fill="#282D34" stroke="#41464E"/>
+<text x="20" y="27" font-family="Arial,sans-serif" font-size="17" font-weight="bold" fill="#E1E6EB">Release 1.0.1 - Local validation</text>
+<text x="20" y="76" font-family="Arial,sans-serif" font-size="30" font-weight="bold" fill="#42B58C">38/38</text>
+<text x="20" y="103" font-family="Arial,sans-serif" font-size="12" font-weight="normal" fill="#AAB4BF">Unit tests</text>
+<text x="230" y="76" font-family="Arial,sans-serif" font-size="30" font-weight="bold" fill="#42B58C">7/7</text>
+<text x="230" y="103" font-family="Arial,sans-serif" font-size="12" font-weight="normal" fill="#AAB4BF">Integration phases</text>
+<text x="440" y="76" font-family="Arial,sans-serif" font-size="30" font-weight="bold" fill="#42B58C">6/6</text>
+<text x="440" y="103" font-family="Arial,sans-serif" font-size="12" font-weight="normal" fill="#AAB4BF">Final validation</text>
+<text x="650" y="76" font-family="Arial,sans-serif" font-size="30" font-weight="bold" fill="#42B58C">0</text>
+<text x="650" y="103" font-family="Arial,sans-serif" font-size="12" font-weight="normal" fill="#AAB4BF">Compiler warnings</text>
+</svg>

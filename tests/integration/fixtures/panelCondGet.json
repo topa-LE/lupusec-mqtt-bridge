@@ -1,0 +1,31 @@
+{
+  "updates": {
+    "mode_a1": null,
+    "mode_a2": null,
+    "dc_ex": null,
+    "alarm_ex": null,
+    "battery_ex": null,
+    "battery_ok": null,
+    "battery": null,
+    "tamper_ok": null,
+    "tamper": null,
+    "interference_ok": null,
+    "interference": null,
+    "ac_activation_ok": null,
+    "ac_activation": null,
+    "sys_in_inst": null,
+    "rssi": null,
+    "sig_gsm_ok": null,
+    "sig_gsm": null
+  },
+  "forms": {
+    "pcondform1": {
+      "mode": 0,
+      "f_arm": null
+    },
+    "pcondform2": {
+      "mode": 0,
+      "f_arm": null
+    }
+  }
+}

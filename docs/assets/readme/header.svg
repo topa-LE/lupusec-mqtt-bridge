@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="837" height="132" viewBox="0 0 837 132">
+<rect x="1" y="1" width="835" height="130" rx="12" fill="#282D34" stroke="#41464E"/>
+<g transform="translate(25 27)" fill="none" stroke="#42B58C" stroke-width="3" stroke-linejoin="round">
+<path d="M32 0L62 12V37Q62 59 32 73Q2 59 2 37V12Z M19 36L28 45L46 24"/>
+</g>
+<text x="109" y="46" font-family="Arial,sans-serif" font-size="27" font-weight="bold" fill="#E1E6EB">LUPUSEC MQTT Bridge</text>
+<text x="110" y="72" font-family="Arial,sans-serif" font-size="14" font-weight="normal" fill="#AAB4BF">Secure alarm monitoring | MQTT integration | Docker</text>
+<rect x="110" y="91" width="105" height="23" rx="5" fill="#343A44"/>
+<text x="120" y="106" font-family="Arial,sans-serif" font-size="10" font-weight="bold" fill="#42B58C">RELEASE 1.0.1</text>
+<rect x="225" y="91" width="105" height="23" rx="5" fill="#343A44"/>
+<text x="235" y="106" font-family="Arial,sans-serif" font-size="10" font-weight="bold" fill="#E6A34B">READ-ONLY</text>
+<rect x="340" y="91" width="112" height="23" rx="5" fill="#343A44"/>
+<text x="350" y="106" font-family="Arial,sans-serif" font-size="10" font-weight="bold" fill="#528BC4">38/38 TESTS</text>
+<rect x="462" y="91" width="105" height="23" rx="5" fill="#343A44"/>
+<text x="472" y="106" font-family="Arial,sans-serif" font-size="10" font-weight="bold" fill="#B39DDB">MIT LICENSE</text>
+</svg>

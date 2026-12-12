@@ -27,6 +27,7 @@ namespace Lupusec2Mqtt
         private Timer _timer;
 
         private TimeSpan _pollFrequency;
+        private readonly bool _readOnly;
 
         private Dictionary<string, string> _values = new Dictionary<string, string>();
 
@@ -39,18 +40,49 @@ namespace Lupusec2Mqtt
             _lupusecService = lupusecService;
             _factories = factories;
             _mqttService = mqttService;
-            _pollFrequency = TimeSpan.FromSeconds(configuration.GetValue<int?>("PollFrequencyInSeconds") ?? 2);
+            _readOnly = configuration.GetValue("Mqtt:ReadOnly", true);
+            _pollFrequency = TimeSpan.FromSeconds(
+                configuration.GetValue<int?>("PollFrequencyInSeconds") ?? 30);
         }
 
         public async Task StartAsync(CancellationToken stoppingToken)
         {
+            _logger.LogInformation(
+                "MQTT read-only mode: {ReadOnly}", _readOnly);
+
             await _mqttService.StartAsync();
 
-            List<Device> devices = await GetDevices();
+            List<Device> devices = await GetInitialDevicesAsync(stoppingToken);
             await ConfigureDevicesAsync(devices);
 
             _logger.LogInformation("Starting to poll every {PollDelay} seconds", _pollFrequency.TotalSeconds);
             _timer = new Timer(DoWork, null, TimeSpan.Zero, _pollFrequency);
+        }
+
+        private async Task<List<Device>> GetInitialDevicesAsync(
+            CancellationToken stoppingToken)
+        {
+            while (true)
+            {
+                stoppingToken.ThrowIfCancellationRequested();
+
+                try
+                {
+                    return await GetDevices();
+                }
+                catch (InvalidOperationException ex)
+                    when (ex.Message.StartsWith(
+                        "Incomplete LUPUSEC snapshot.",
+                        StringComparison.Ordinal))
+                {
+                    _logger.LogWarning(
+                        "Initial LUPUSEC snapshot unavailable. Retrying in 30 seconds.");
+
+                    await Task.Delay(
+                        TimeSpan.FromSeconds(30),
+                        stoppingToken);
+                }
+            }
         }
 
         private async Task ConfigureDevicesAsync(List<Device> devices)
@@ -71,6 +103,11 @@ namespace Lupusec2Mqtt
                 
                 foreach (Command command in device.Commands)
                 {
+                    if (_readOnly)
+                    {
+                        continue;
+                    }
+
                     dto.TryAdd(command.Name, command.CommandTopic);
                     _mqttService.Register(command.CommandTopic, async input =>
                     {

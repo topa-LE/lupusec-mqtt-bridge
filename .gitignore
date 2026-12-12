@@ -44,3 +44,9 @@ $RECYCLE.BIN/
 .DS_Store
 
 .mono/
+
+# LUPUSEC MQTT Bridge local deployment secrets
+/deploy/options.json
+/deploy/.env
+/deploy/secrets/
+/deploy/docker-compose.override.yml

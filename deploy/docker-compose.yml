@@ -1,0 +1,29 @@
+name: lupusec-mqtt-bridge
+
+services:
+  lupusec-mqtt-bridge:
+    image: lupusec-mqtt-bridge:1.0.1
+    container_name: lupusec-mqtt-bridge
+    pull_policy: never
+    restart: unless-stopped
+
+    environment:
+      TZ: ${TZ:-Etc/UTC}
+      ASPNETCORE_ENVIRONMENT: Production
+
+    volumes:
+      - type: bind
+        source: ./options.json
+        target: /data/options.json
+        read_only: true
+        bind:
+          create_host_path: false
+
+    security_opt:
+      - no-new-privileges:true
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

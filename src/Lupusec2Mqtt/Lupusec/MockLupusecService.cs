@@ -184,18 +184,18 @@ namespace Lupusec2Mqtt.Lupusec
                     requestBody = await request.Content.ReadAsStringAsync();
                 }
 
-                _logger.Log(logLevel, "Request for {Method} {Uri}:\nRequest:\n{Request}\nRequest body:\n{Body}", request.Method, request.RequestUri, request, requestBody);
+                _logger.Log(logLevel, "LUPUSEC HTTP request: {Method}", request.Method);
 
                 HttpResponseMessage response = await _client.SendAsync(request);
                 response.EnsureSuccessStatusCode();
                 T responseBody = await response.Content.ReadAsAsync<T>();
 
-                _logger.Log(logLevel, "Response for {Method} {Uri}:\nResponse:\n{Response}\nResponse body:\n{Body}", request.Method, request.RequestUri, response, responseBody);
+                _logger.Log(logLevel, "LUPUSEC HTTP response: {StatusCode}", (int)response.StatusCode);
                 return responseBody;
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Error calling {Method} {Uri}:\nRequest:\n{Request}", request.Method, request.RequestUri, request);
+                _logger.LogError("LUPUSEC HTTP operation failed: {ErrorType}", ex.GetType().Name);
             }
             return default(T);
         }

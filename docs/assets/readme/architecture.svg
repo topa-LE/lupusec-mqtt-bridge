@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="837" height="206" viewBox="0 0 837 206">
+<rect x="1" y="1" width="835" height="204" rx="12" fill="#282D34" stroke="#41464E"/>
+<text x="20" y="28" font-family="Arial,sans-serif" font-size="17" font-weight="bold" fill="#E1E6EB">System architecture</text>
+<rect x="20" y="58" width="233" height="85" rx="9" fill="#343A44" stroke="#528BC4"/>
+<text x="36" y="90" font-family="Arial,sans-serif" font-size="16" font-weight="bold" fill="#528BC4">LUPUSEC Panel</text>
+<text x="36" y="114" font-family="Arial,sans-serif" font-size="12" font-weight="normal" fill="#AAB4BF">HTTPS API</text>
+<rect x="302" y="58" width="233" height="85" rx="9" fill="#343A44" stroke="#42B58C"/>
+<text x="318" y="90" font-family="Arial,sans-serif" font-size="16" font-weight="bold" fill="#42B58C">MQTT Bridge</text>
+<text x="318" y="114" font-family="Arial,sans-serif" font-size="12" font-weight="normal" fill="#AAB4BF">Read-only monitoring</text>
+<rect x="584" y="58" width="233" height="85" rx="9" fill="#343A44" stroke="#E6A34B"/>
+<text x="600" y="90" font-family="Arial,sans-serif" font-size="16" font-weight="bold" fill="#E6A34B">MQTT Broker</text>
+<text x="600" y="114" font-family="Arial,sans-serif" font-size="12" font-weight="normal" fill="#AAB4BF">Discovery and states</text>
+<path d="M257 100H296 M288 94L296 100L288 106" fill="none" stroke="#8493A3" stroke-width="2"/>
+<path d="M539 100H578 M570 94L578 100L570 106" fill="none" stroke="#8493A3" stroke-width="2"/>
+<text x="20" y="177" font-family="Arial,sans-serif" font-size="13" font-weight="normal" fill="#AAB4BF">Panel data flows to MQTT. Downstream monitoring integrations are separate.</text>
+</svg>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+ width="1012" height="326"
+ viewBox="0 0 1012 326"
+ role="img" aria-label="LUPUSEC security architecture">
+<title>LUPUSEC security architecture</title>
+<defs>
+ <marker id="arrow" markerWidth="8" markerHeight="8"
+ refX="7" refY="4" orient="auto">
+  <path d="M0 0L8 4L0 8Z" fill="#8493A3"/>
+ </marker>
+</defs>
+<rect x="1" y="1" width="1010" height="324" rx="15" fill="#20252B" stroke="#41464E" stroke-width="1"/>
+<g transform="translate(26 24) scale(1.3333333333333333)"><path d="M12 2l9 4v6c0 5-5 9-9 10C8 21 3 17 3 12V6zM8 12l3 3 5-6" fill="none" stroke="#E6A34B" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="76" y="39" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#E1E6EB" text-anchor="start">Security Architecture</text>
+<text x="76" y="62" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#AAB4BF" text-anchor="start">Security-oriented defaults and restricted monitoring</text>
+<path d="M24 80L988 80" fill="none" stroke="#41464E" stroke-width="1.5"/>
+<rect x="24" y="100" width="472" height="88" rx="12" fill="#282D34" stroke="#41464E" stroke-width="1"/>
+<rect x="38" y="115" width="58" height="58" rx="12" fill="#343A44" stroke="#41464E" stroke-width="1"/>
+<g transform="translate(52 129) scale(1.25)"><path d="M3 12a9 9 0 0 1 18 0M6 17v-5a6 6 0 0 1 12 0v5M9 21v-9a3 3 0 0 1 6 0v8M12 12v10M3 15v3M21 15v3" fill="none" stroke="#B39DDB" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="111" y="127" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#E1E6EB" text-anchor="start">Certificate Pinning</text>
+<text x="111" y="149" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#AAB4BF" text-anchor="start">Optional SHA-256 verification</text>
+<text x="111" y="169" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#8493A3" text-anchor="start">Trusted certificate or verified pin</text>
+<rect x="516" y="100" width="472" height="88" rx="12" fill="#282D34" stroke="#41464E" stroke-width="1"/>
+<rect x="530" y="115" width="58" height="58" rx="12" fill="#343A44" stroke="#41464E" stroke-width="1"/>
+<g transform="translate(544 129) scale(1.25)"><path d="M5 10h14v12H5zM8 10V6a4 4 0 0 1 8 0v4M12 15v3" fill="none" stroke="#42B58C" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="603" y="127" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#E1E6EB" text-anchor="start">Read-only Monitoring</text>
+<text x="603" y="149" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#AAB4BF" text-anchor="start">MQTT command subscriptions disabled</text>
+<text x="603" y="169" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#8493A3" text-anchor="start">Application-level control restriction</text>
+<rect x="24" y="200" width="472" height="88" rx="12" fill="#282D34" stroke="#41464E" stroke-width="1"/>
+<rect x="38" y="215" width="58" height="58" rx="12" fill="#343A44" stroke="#41464E" stroke-width="1"/>
+<g transform="translate(52 229) scale(1.25)"><path d="M12 2l9 4v6c0 5-5 9-9 10C8 21 3 17 3 12V6zM8 12l3 3 5-6" fill="none" stroke="#42B58C" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="111" y="227" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#E1E6EB" text-anchor="start">Diagnostics</text>
+<text x="111" y="249" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#AAB4BF" text-anchor="start">Disabled by default</text>
+<text x="111" y="269" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#8493A3" text-anchor="start">HTTP 404 when disabled</text>
+<rect x="516" y="200" width="472" height="88" rx="12" fill="#282D34" stroke="#41464E" stroke-width="1"/>
+<rect x="530" y="215" width="58" height="58" rx="12" fill="#343A44" stroke="#41464E" stroke-width="1"/>
+<g transform="translate(544 229) scale(1.25)"><path d="M5 2h10l4 4v16H5zM15 2v5h4M8 12h8M8 16h8" fill="none" stroke="#528BC4" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="603" y="227" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#E1E6EB" text-anchor="start">Credential Protection</text>
+<text x="603" y="249" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#AAB4BF" text-anchor="start">Read-only configuration mount</text>
+<text x="603" y="269" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#8493A3" text-anchor="start">Local secrets excluded from Git</text>
+<text x="506" y="311" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#AAB4BF" text-anchor="middle">Broker ACLs and network security remain necessary.</text>
+</svg>

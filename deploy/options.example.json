@@ -1,0 +1,23 @@
+{
+  "Lupusec": {
+    "Url": "https://panel.example.invalid",
+    "Login": "CHANGE_ME",
+    "Password": "CHANGE_ME",
+    "CertificateSha256": "",
+    "MockMode": false
+  },
+  "Mqtt": {
+    "Server": "broker.example.invalid",
+    "Port": 1883,
+    "Login": "CHANGE_ME",
+    "Password": "CHANGE_ME",
+    "ReadOnly": true
+  },
+  "PollFrequencyInSeconds": 30,
+  "DiagnosticsEnabled": false,
+  "Serilog": {
+    "MinimumLevel": {
+      "Default": "Information"
+    }
+  }
+}

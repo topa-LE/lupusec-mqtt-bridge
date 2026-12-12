@@ -14,12 +14,14 @@ namespace Lupusec2Mqtt.Mqtt
     {
         private IManagedMqttClient _managedMqttClient;
         private readonly IConfiguration _configuration;
+        private readonly bool _readOnly;
 
         private Dictionary<string, Func<string, Task>> _registrations = new();
 
         public MqttService(IConfiguration configuration)
         {
             _configuration = configuration;
+            _readOnly = configuration.GetValue("Mqtt:ReadOnly", true);
         }
 
         public async Task StartAsync()
@@ -38,13 +40,21 @@ namespace Lupusec2Mqtt.Mqtt
                 .WithClientOptions(mqttClientOptions)
                 .Build();
 
-            _managedMqttClient.ApplicationMessageReceivedAsync += ApplicationMessageReceivedAsync;
+            if (!_readOnly)
+            {
+                _managedMqttClient.ApplicationMessageReceivedAsync += ApplicationMessageReceivedAsync;
+            }
 
             await _managedMqttClient.StartAsync(managedMqttClientOptions);
         }
 
         private async Task ApplicationMessageReceivedAsync(MqttApplicationMessageReceivedEventArgs arg)
         {
+            if (_readOnly)
+            {
+                return;
+            }
+
             if (_registrations.ContainsKey(arg.ApplicationMessage.Topic))
             {
                 await _registrations[arg.ApplicationMessage.Topic].Invoke(arg.ApplicationMessage.ConvertPayloadToString());
@@ -53,6 +63,11 @@ namespace Lupusec2Mqtt.Mqtt
 
         public void Register(string topic, Func<string, Task> callback)
         {
+            if (_readOnly)
+            {
+                return;
+            }
+
             if (!_registrations.ContainsKey(topic)) { _registrations.Add(topic, null); }
             _registrations[topic] = callback;
 

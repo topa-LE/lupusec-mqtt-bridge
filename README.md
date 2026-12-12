@@ -1,72 +1,176 @@
-[![.NET](https://github.com/CyberDNS/Lupusec2Mqtt/actions/workflows/dotnet.yml/badge.svg)](https://github.com/CyberDNS/Lupusec2Mqtt/actions/workflows/dotnet.yml)
-![Code quality](https://github.com/CyberDNS/Lupusec2Mqtt/actions/workflows/codeql.yml/badge.svg)
+<img src="docs/assets/readme/header.svg" width="837" alt="LUPUSEC MQTT Bridge">
 
-# Lupusec2Mqtt
+A Docker-based MQTT bridge for LUPUSEC alarm systems, focused on secure monitoring, read-only operation and smart home integration.
 
-Make your Lupusec XT2 (and compatible) Alarm System available on an MQTT Broker (compatible with Home Assistant).
+## Navigation
 
-### Tested with
-- XT1 Plus
-- XT2
-- XT2 Plus
+<table width="837">
+  <tr>
+    <td width="279"><a href="#overview"><img src="docs/assets/readme/nav-01.svg" width="279" alt="Overview"></a></td>
+    <td width="279"><a href="#architecture"><img src="docs/assets/readme/nav-02.svg" width="279" alt="Architecture"></a></td>
+    <td width="279"><a href="#security"><img src="docs/assets/readme/nav-03.svg" width="279" alt="Security"></a></td>
+  </tr>
+  <tr>
+    <td width="279"><a href="#installation"><img src="docs/assets/readme/nav-04.svg" width="279" alt="Installation"></a></td>
+    <td width="279"><a href="#configuration"><img src="docs/assets/readme/nav-05.svg" width="279" alt="Configuration"></a></td>
+    <td width="279"><a href="#compatibility"><img src="docs/assets/readme/nav-06.svg" width="279" alt="Compatibility"></a></td>
+  </tr>
+  <tr>
+    <td width="279"><a href="#mqtt-integration"><img src="docs/assets/readme/nav-07.svg" width="279" alt="MQTT Integration"></a></td>
+    <td width="279"><a href="#testing"><img src="docs/assets/readme/nav-08.svg" width="279" alt="Testing"></a></td>
+    <td width="279"><a href="#releases"><img src="docs/assets/readme/nav-09.svg" width="279" alt="Releases"></a></td>
+  </tr>
+  <tr>
+    <td width="279"><a href="#documentation"><img src="docs/assets/readme/nav-10.svg" width="279" alt="Documentation"></a></td>
+    <td width="279"><a href="#roadmap"><img src="docs/assets/readme/nav-11.svg" width="279" alt="Roadmap"></a></td>
+    <td width="279"><a href="#credits--license"><img src="docs/assets/readme/nav-12.svg" width="279" alt="Credits &amp; License"></a></td>
+  </tr>
+</table>
 
-### What is already working
+## Overview
 
-- Alarm panel (config, state, set)
-- Burglar Alarm state (config, state)
-- Open/Close contacts (config, state)
-- Movement detector (config, state)
-- Power switch (config, state, set, power, energy)
-- Lock (config, state, set)
-- Temperature/Humidity sensor (config, state)
-- Smoke detector (config, state)
-- Water detector (config, state)
-- Vibration detector (config, state)
-- Cover (config, state, position, set, set position)
-- Thermostat (config, state, set mode (off, manual mode (heat), auto), set temperature)
+LUPUSEC MQTT Bridge is an independent fork of CyberDNS/Lupusec2Mqtt. It extends the upstream project with security improvements, configuration validation and reusable deployment and integration test infrastructure.
 
-If a value (for example a thermostat's mode or setpoint, or a sensor's temperature) is missing from the panel's response or cannot be parsed, Lupusec2Mqtt does not publish a placeholder. The last value stays in place, including the retained message on the broker, and a warning is logged once.
+## Architecture
 
-### Diagnostics
+<img src="docs/assets/readme/architecture.svg" width="837" alt="System architecture">
 
-The root URL of Lupusec2Mqtt's web endpoint (`http://<host>:<port>/`) returns a zip file (`diagnostics.zip`) with the panel's responses. Besides the parsed lists, it contains the raw responses of `/action/deviceListGet` and `/action/deviceGet` (`deviceListGet.raw.json`, `deviceGet.raw.json`) with every field the panel returns. Please attach this zip when you open an issue about a device that is not shown correctly (remove names you do not want to share).
+The bridge reads alarm panel data and publishes MQTT discovery and state messages. Downstream monitoring integrations are separate components.
+
+See the [installation guide](docs/INSTALLATION.md) for detailed architecture diagrams.
+
+## Security
+
+- Read-only MQTT operation enabled by default.
+- Optional SHA-256 certificate pinning.
+- Standard certificate validation when no pin is configured.
+- HTTP redirects disabled.
+- Diagnostics endpoint disabled by default.
+- Sanitized application HTTP logging.
+- Snapshot validation before cache updates.
+
+Read-only mode is an application-level restriction, not a replacement for broker ACLs. MQTT transport encryption is not established by the default deployment. Diagnostics must not be exposed to untrusted networks.
 
 ## Installation
 
-## Home Assistant Addon
+Clone the repository and build the local image:
 
-It is available as Addon that can be directly installed by the Supervisor tab.  
-The repository is: https://github.com/CyberDNS/hassio-addons-repository
-
-## Manual Docker Configuration
-
-### Alternative 1: Environment variables
-For users who want to run Lupusec2Mqtt as a standalone Docker container (not as a Home Assistant addon), you can use the following `docker run` command as an example for the amd64 architecture:
-```bash
-docker run -e "Mqtt__Server=127.0.0.1" -e "Mqtt__Login=" -e "Mqtt__Password=" -e "Lupusec__Url=http://192.168.2.50" -e "Lupusec__Login=admin" -e "Lupusec__Password=lupusecpassword" -e "MotionSensor__DetectionDuration=120" -e "Serilog__MinimumLevel__Default=Information" ghcr.io/cyberdns/lupusec2mqtt:latest
-```
-The image is multi-arch (amd64, arm64, arm/v7), so Docker pulls the right variant automatically. Available tags:
-```
-ghcr.io/cyberdns/lupusec2mqtt:dev      # latest master branch (dev channel)
-ghcr.io/cyberdns/lupusec2mqtt:edge     # latest tagged version (edge channel)
-ghcr.io/cyberdns/lupusec2mqtt:latest   # last version promoted to prod
-ghcr.io/cyberdns/lupusec2mqtt:<tag>    # pinned to a specific release tag
+```sh
+git clone https://github.com/topa-LE/lupusec-mqtt-bridge.git
+cd lupusec-mqtt-bridge
+docker build --build-arg VERSION=1.0.1 -t lupusec-mqtt-bridge:1.0.1 .
 ```
 
-### Alternative 2: Volumes
-An alternative approach is to use Docker volumes. The settings are located in the container at `/data/options.json`. The file should look like this:
-```json
-{
-"Mqtt:Server": "127.0.0.1",
-"Mqtt:Login": "",
-"Mqtt:Password": "",
-"Lupusec:Url": "http://192.168.2.50",
-"Lupusec:Login": "admin",
-"Lupusec:Password": "lupusecpassword",
-"Serilog:MinimumLevel:Default": "Information",
-"MotionSensor:DetectionDuration": 120,
-"PollFrequencyInSeconds": 2
-}
+Prepare the deployment configuration:
+
+```sh
+cd deploy
+umask 077
+cp -n options.example.json options.json
+chmod 600 options.json
 ```
 
+Edit `options.json` with the panel address, certificate fingerprint and local credentials before starting the bridge.
 
+```sh
+docker compose config --quiet
+docker compose up -d
+docker compose ps
+docker compose logs --tail=100
+```
+
+For prerequisites and certificate verification, read the [complete installation guide](docs/INSTALLATION.md).
+
+## Configuration
+
+Both nested JSON and flat colon-delimited JSON are supported.
+
+<table width="837">
+<tr><th width="261">Setting</th><th width="576">Default or purpose</th></tr>
+<tr><td><code>Lupusec:Url</code></td><td>HTTPS panel address</td></tr>
+<tr><td><code>Lupusec:CertificateSha256</code></td><td>Optional certificate fingerprint</td></tr>
+<tr><td><code>Mqtt:Server</code></td><td>MQTT broker address</td></tr>
+<tr><td><code>Mqtt:ReadOnly</code></td><td><code>true</code></td></tr>
+<tr><td><code>PollFrequencyInSeconds</code></td><td><code>30</code></td></tr>
+<tr><td><code>DiagnosticsEnabled</code></td><td><code>false</code></td></tr>
+</table>
+
+See the [example configuration](deploy/options.example.json) for additional settings. Never commit actual credentials.
+
+## Compatibility
+
+The upstream project reports support for:
+
+- LUPUSEC XT1 Plus
+- LUPUSEC XT2
+- LUPUSEC XT2 Plus
+
+The fork has been tested using an isolated HTTPS panel simulator and MQTT broker. Full hardware compatibility is not independently certified.
+
+## MQTT Integration
+
+The bridge publishes retained discovery and state messages using the upstream MQTT topic structure.
+
+Example state topics:
+
+```text
+homeassistant/alarm_control_panel/lupusec/lupusec_alarm_area1/state
+homeassistant/alarm_control_panel/lupusec/lupusec_alarm_area2/state
+```
+
+Read-only mode disables MQTT command subscriptions. Compatibility with every Home Assistant discovery entity in read-only mode has not yet been verified.
+
+## Testing
+
+<img src="docs/assets/readme/release-quality.svg" width="837" alt="Release validation results">
+
+Release 1.0.1 passed 38 unit tests and seven isolated integration test phases.
+
+The integration tests verify both configuration formats, MQTT publications, disabled command subscriptions, disabled diagnostics and rejection of an incorrect certificate fingerprint.
+
+```sh
+dotnet test src/Lupusec2Mqtt.Tests/Lupusec2Mqtt.Tests.csproj
+bash tests/integration/run-tests.sh lupusec-mqtt-bridge:1.0.1
+```
+
+See [integration test documentation](tests/integration/README.md).
+
+## Releases
+
+<table width="837">
+<tr><th width="160">Version</th><th width="457">Description</th><th width="220">Status</th></tr>
+<tr><td>1.0.1</td><td>Configuration and security improvements</td><td>Locally validated</td></tr>
+<tr><td>1.0.0</td><td>Initial security-enhanced release</td><td>Previous version</td></tr>
+</table>
+
+Version 1.0.1 adds improved JSON configuration loading, startup validation, sanitized HTTP logging, snapshot validation and initial snapshot retry handling.
+
+Production validation and GitHub release publication are pending.
+
+## Documentation
+
+- [Installation and configuration](docs/INSTALLATION.md)
+- [Docker Compose template](deploy/docker-compose.yml)
+- [Example configuration](deploy/options.example.json)
+- [Integration test infrastructure](tests/integration/README.md)
+
+## Roadmap
+
+- [ ] Production validation of version 1.0.1
+- [ ] Connection recovery and failure-path integration tests
+- [ ] Heartbeat and data freshness monitoring
+- [ ] Prevention of overlapping polling cycles
+- [ ] InfluxDB and Grafana integration
+- [ ] TP7 Homelab Control Center integration
+
+## Credits & License
+
+Based on [CyberDNS/Lupusec2Mqtt](https://github.com/CyberDNS/Lupusec2Mqtt).
+
+Original copyright (c) 2019 David Ney.
+
+Distributed under the [MIT License](LICENSE).
+
+This project is independent and is not an official product of LUPUS Electronics.
+
+[Back to navigation](#navigation)

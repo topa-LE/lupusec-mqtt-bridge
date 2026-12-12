@@ -72,11 +72,28 @@ namespace Lupusec2Mqtt.Lupusec
 
         public async Task PollAllAsync()
         {
-            _cache.UpdateSensorList(await GetSensorsAsync());
-            _cache.UpdateSensorList2(await GetSensors2Async());
-            _cache.UpdateRecordList(await GetRecordsAsync());
-            _cache.UpdatePowerSwitchList(await GetPowerSwitches());
-            _cache.UpdatePanelCondition(await GetPanelConditionAsync());
+            // Validate the complete snapshot before updating the cache.
+            var sensorList = await GetSensorsAsync();
+            var sensorList2 = await GetSensors2Async();
+            var recordList = await GetRecordsAsync();
+            var powerSwitchList = await GetPowerSwitches();
+            var panelCondition = await GetPanelConditionAsync();
+
+            if (sensorList == null || sensorList2 == null ||
+                recordList == null || powerSwitchList == null ||
+                panelCondition == null || panelCondition.forms == null ||
+                panelCondition.forms.pcondform1 == null ||
+                panelCondition.forms.pcondform2 == null)
+            {
+                throw new InvalidOperationException(
+                    "Incomplete LUPUSEC snapshot. Previous cache preserved.");
+            }
+
+            _cache.UpdateSensorList(sensorList);
+            _cache.UpdateSensorList2(sensorList2);
+            _cache.UpdateRecordList(recordList);
+            _cache.UpdatePowerSwitchList(powerSwitchList);
+            _cache.UpdatePanelCondition(panelCondition);
         }       
 
 
@@ -90,7 +107,7 @@ namespace Lupusec2Mqtt.Lupusec
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Error calling POST {Uri} for raw response", path);
+                _logger.LogError("LUPUSEC HTTP operation failed: {ErrorType}", ex.GetType().Name);
             }
             return null;
         }
@@ -203,7 +220,7 @@ namespace Lupusec2Mqtt.Lupusec
                     requestBody = await request.Content.ReadAsStringAsync();
                 }
 
-                _logger.Log(logLevel, "Request for {Method} {Uri}:\nRequest:\n{Request}\nRequest body:\n{Body}", request.Method, request.RequestUri, request, requestBody);
+                _logger.Log(logLevel, "LUPUSEC HTTP request: {Method}", request.Method);
 
                 HttpResponseMessage response = await _client.SendAsync(request);
                 response.EnsureSuccessStatusCode();
@@ -213,7 +230,7 @@ namespace Lupusec2Mqtt.Lupusec
                 {
                     responseBodyString = await response.Content.ReadAsStringAsync();
                 }
-                _logger.Log(logLevel, "Response for {Method} {Uri}:\nResponse:\n{Response}\nResponse body:\n{Body}", request.Method, request.RequestUri, response, responseBodyString);
+                _logger.Log(logLevel, "LUPUSEC HTTP response: {StatusCode}", (int)response.StatusCode);
 
                 // Using System.Text.Json deserialize crashes in some cases with DecoderFallbackException (see issue: #57)
                 T responseBody = JsonConvert.DeserializeObject<T>(responseBodyString);
@@ -221,7 +238,7 @@ namespace Lupusec2Mqtt.Lupusec
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Error calling {Method} {Uri}:\nRequest:\n{Request}", request.Method, request.RequestUri, request);
+                _logger.LogError("LUPUSEC HTTP operation failed: {ErrorType}", ex.GetType().Name);
             }
             return default(T);
         }

@@ -2,6 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net.Http;
+using System.Net.Security;
+using System.Security.Cryptography;
 using System.Net.Http.Headers;
 using System.Text;
 using System.Threading.Tasks;
@@ -30,8 +32,90 @@ namespace Lupusec2Mqtt
             Configuration = configuration;
         }
 
+        private HttpClientHandler CreatePanelHttpHandler()
+        {
+            var panelUri = new Uri(Configuration["Lupusec:Url"]);
+
+            if (panelUri.Scheme != Uri.UriSchemeHttps &&
+                !Configuration.GetValue<bool>("Lupusec:MockMode"))
+            {
+                throw new InvalidOperationException(
+                    "HTTPS is required for the LUPUSEC panel.");
+            }
+
+            var fingerprint = Configuration["Lupusec:CertificateSha256"];
+            var handler = new HttpClientHandler
+            {
+                AllowAutoRedirect = false
+            };
+
+            if (string.IsNullOrWhiteSpace(fingerprint))
+            {
+                return handler;
+            }
+
+            if (panelUri.Scheme != Uri.UriSchemeHttps)
+            {
+                throw new InvalidOperationException(
+                    "Certificate pinning requires HTTPS.");
+            }
+
+            fingerprint = fingerprint.Replace(":", "").Trim();
+
+            if (fingerprint.Length != 64 ||
+                !fingerprint.All(Uri.IsHexDigit))
+            {
+                throw new InvalidOperationException(
+                    "CertificateSha256 must contain 64 hexadecimal digits.");
+            }
+
+            var expectedHash = Convert.FromHexString(fingerprint);
+
+            handler.ServerCertificateCustomValidationCallback =
+                (request, certificate, chain, errors) =>
+                {
+                    if (certificate == null ||
+                        request.RequestUri == null ||
+                        request.RequestUri.Scheme != Uri.UriSchemeHttps ||
+                        !string.Equals(
+                            request.RequestUri.Host,
+                            panelUri.Host,
+                            StringComparison.OrdinalIgnoreCase) ||
+                        request.RequestUri.Port != panelUri.Port)
+                    {
+                        return false;
+                    }
+
+                    var now = DateTime.UtcNow;
+
+                    if (now < certificate.NotBefore.ToUniversalTime() ||
+                        now > certificate.NotAfter.ToUniversalTime())
+                    {
+                        return false;
+                    }
+
+                    var actualHash = certificate.GetCertHash(
+                        HashAlgorithmName.SHA256);
+
+                    var matches = CryptographicOperations.FixedTimeEquals(
+                        expectedHash, actualHash);
+
+                    if (!matches)
+                    {
+                        Console.Error.WriteLine(
+                            "[SECURITY] TLS certificate rejected: SHA-256 pin mismatch.");
+                    }
+
+                    return matches;
+                };
+
+            return handler;
+        }
+
         public void ConfigureServices(IServiceCollection services)
         {
+            ConfigurationValidator.Validate(Configuration);
+
             services.AddSingleton<IMqttService, MqttService>();
             services.AddHostedService<MainLoop>();
 
@@ -50,7 +134,7 @@ namespace Lupusec2Mqtt
                 client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic",
                 Convert.ToBase64String(Encoding.ASCII.GetBytes($"{Configuration["Lupusec:Login"]}:{Configuration["Lupusec:Password"]}")));
             })
-            .ConfigurePrimaryHttpMessageHandler(x => new HttpClientHandler() { ServerCertificateCustomValidationCallback = HttpClientHandler.DangerousAcceptAnyServerCertificateValidator })
+            .ConfigurePrimaryHttpMessageHandler(x => CreatePanelHttpHandler())
             .AddTransientHttpErrorPolicy(c =>
             {
                 return c.WaitAndRetryAsync(new[]
@@ -87,7 +171,7 @@ namespace Lupusec2Mqtt
                     client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic",
                     Convert.ToBase64String(Encoding.ASCII.GetBytes($"{Configuration["Lupusec:Login"]}:{Configuration["Lupusec:Password"]}")));
                 })
-                .ConfigurePrimaryHttpMessageHandler(x => new HttpClientHandler() { ServerCertificateCustomValidationCallback = HttpClientHandler.DangerousAcceptAnyServerCertificateValidator })
+                .ConfigurePrimaryHttpMessageHandler(x => CreatePanelHttpHandler())
                 .AddPolicyHandler(unauthorizedRetryPolicy)
                 .AddHttpMessageHandler<LupusecTokenHandler>();
             }
@@ -101,7 +185,7 @@ namespace Lupusec2Mqtt
                     client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic",
                     Convert.ToBase64String(Encoding.ASCII.GetBytes($"{Configuration["Lupusec:Login"]}:{Configuration["Lupusec:Password"]}")));
                 })
-                .ConfigurePrimaryHttpMessageHandler(x => new HttpClientHandler() { ServerCertificateCustomValidationCallback = HttpClientHandler.DangerousAcceptAnyServerCertificateValidator })
+                .ConfigurePrimaryHttpMessageHandler(x => CreatePanelHttpHandler())
                 .AddPolicyHandler(unauthorizedRetryPolicy)
                 .AddHttpMessageHandler<LupusecTokenHandler>();
             }
@@ -123,6 +207,12 @@ namespace Lupusec2Mqtt
             {
                 endpoints.MapGet("/", async context =>
                 {
+                    if (!Configuration.GetValue("DiagnosticsEnabled", false))
+                    {
+                        context.Response.StatusCode = StatusCodes.Status404NotFound;
+                        return;
+                    }
+
                     var diagnosticsFileService = context.RequestServices.GetRequiredService<DiagnosticsFileService>();
                     var stream = await diagnosticsFileService.GenerateDiagnosticsFileAsync();
                     context.Response.Headers.Append("Content-Disposition", "attachment; filename=diagnostics.zip");

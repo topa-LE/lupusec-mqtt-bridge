@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+ width="1012" height="390"
+ viewBox="0 0 1012 390"
+ role="img" aria-label="LUPUSEC system architecture">
+<title>LUPUSEC system architecture</title>
+<defs>
+ <marker id="arrow" markerWidth="8" markerHeight="8"
+ refX="7" refY="4" orient="auto">
+  <path d="M0 0L8 4L0 8Z" fill="#8493A3"/>
+ </marker>
+</defs>
+<rect x="1" y="1" width="1010" height="388" rx="15" fill="#20252B" stroke="#41464E" stroke-width="1"/>
+<g transform="translate(26 24) scale(1.3333333333333333)"><path d="M9 2h6v6H9zM2 16h6v6H2zM16 16h6v6h-6zM12 8v4H5v4M12 12h7v4" fill="none" stroke="#E6A34B" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="76" y="39" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#E1E6EB" text-anchor="start">System Architecture</text>
+<text x="76" y="62" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#AAB4BF" text-anchor="start">Read-only data acquisition and downstream integrations</text>
+<path d="M24 80L988 80" fill="none" stroke="#41464E" stroke-width="1.5"/>
+<rect x="28" y="105" width="240" height="104" rx="12" fill="#282D34" stroke="#41464E" stroke-width="1"/>
+<g transform="translate(46 123) scale(1.3333333333333333)"><path d="M12 2l9 4v6c0 5-5 9-9 10C8 21 3 17 3 12V6zM8 12l3 3 5-6" fill="none" stroke="#E6A34B" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="92" y="144" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#E1E6EB" text-anchor="start">LUPUSEC</text>
+<text x="148" y="183" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#AAB4BF" text-anchor="middle">Alarm system</text>
+<rect x="386" y="105" width="240" height="104" rx="12" fill="#282D34" stroke="#41464E" stroke-width="1"/>
+<g transform="translate(404 123) scale(1.3333333333333333)"><path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10M7 9v10M17 9v10" fill="none" stroke="#42B58C" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="450" y="144" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#E1E6EB" text-anchor="start">MQTT Bridge</text>
+<text x="506" y="183" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#AAB4BF" text-anchor="middle">Read-only / 30 seconds</text>
+<rect x="744" y="105" width="240" height="104" rx="12" fill="#282D34" stroke="#41464E" stroke-width="1"/>
+<g transform="translate(762 123) scale(1.3333333333333333)"><path d="M3 3h18v7H3zM3 14h18v7H3zM6 6h1M6 17h1M11 6h7M11 17h7" fill="none" stroke="#528BC4" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="808" y="144" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#E1E6EB" text-anchor="start">MQTT Broker</text>
+<text x="864" y="183" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#AAB4BF" text-anchor="middle">Device state messages</text>
+<path d="M386 137L268 137" fill="none" stroke="#528BC4" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="327" y="126" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="600" fill="#528BC4" text-anchor="middle">HTTPS API</text>
+<path d="M268 178L386 178" fill="none" stroke="#42B58C" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="327" y="198" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" fill="#AAB4BF" text-anchor="middle">Panel data</text>
+<path d="M626 157L744 157" fill="none" stroke="#42B58C" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="685" y="144" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="600" fill="#42B58C" text-anchor="middle">MQTT</text>
+<text x="685" y="181" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" fill="#AAB4BF" text-anchor="middle">Publish</text>
+<path d="M864 209V244H148M506 244H864" fill="none" stroke="#8493A3" stroke-width="1.5" stroke-dasharray="6 5"/>
+<path d="M148 244L148 269" fill="none" stroke="#8493A3" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+<rect x="28" y="270" width="240" height="74" rx="12" fill="#343A44" stroke="#41464E" stroke-width="1"/>
+<g transform="translate(43 290) scale(1.125)"><path d="M9 2h6v6H9zM2 16h6v6H2zM16 16h6v6h-6zM12 8v4H5v4M12 12h7v4" fill="none" stroke="#528BC4" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="80" y="298" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#E1E6EB" text-anchor="start">Home Assistant</text>
+<text x="80" y="319" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#AAB4BF" text-anchor="start">Compatibility to verify</text>
+<path d="M506 244L506 269" fill="none" stroke="#8493A3" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+<rect x="386" y="270" width="240" height="74" rx="12" fill="#343A44" stroke="#41464E" stroke-width="1"/>
+<g transform="translate(401 290) scale(1.125)"><path d="M3 6a9 4 0 1 0 18 0a9 4 0 1 0-18 0M3 6v12a9 4 0 0 0 18 0V6M3 12a9 4 0 0 0 18 0" fill="none" stroke="#B39DDB" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="438" y="298" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#E1E6EB" text-anchor="start">InfluxDB / Grafana</text>
+<text x="438" y="319" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#AAB4BF" text-anchor="start">Planned integration</text>
+<path d="M864 244L864 269" fill="none" stroke="#8493A3" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+<rect x="744" y="270" width="240" height="74" rx="12" fill="#343A44" stroke="#41464E" stroke-width="1"/>
+<g transform="translate(759 290) scale(1.125)"><path d="M3 2v19h19M7 17v-5M12 17V8M17 17V4" fill="none" stroke="#E6A34B" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="796" y="298" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#E1E6EB" text-anchor="start">TP7 Control Center</text>
+<text x="796" y="319" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#AAB4BF" text-anchor="start">Planned integration</text>
+<path d="M28 365L64 365" fill="none" stroke="#42B58C" stroke-width="1.5"/>
+<text x="75" y="370" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#AAB4BF" text-anchor="start">Bridge data flow</text>
+<path d="M278 365H314" stroke="#8493A3" stroke-dasharray="6 5" stroke-width="2"/>
+<text x="325" y="370" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#AAB4BF" text-anchor="start">Optional or planned integrations</text>
+</svg>
