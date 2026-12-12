@@ -149,10 +149,22 @@ Production validation and GitHub release publication are pending.
 
 ## Documentation
 
-- [Installation and configuration](docs/INSTALLATION.md)
-- [Docker Compose template](deploy/docker-compose.yml)
-- [Example configuration](deploy/options.example.json)
-- [Integration test infrastructure](tests/integration/README.md)
+<table width="837">
+<tr>
+<td width="209" align="center">
+<a href="docs/INSTALLATION.md"><img src="docs/assets/readme/doc-01.svg" width="209" alt="Installation and configuration"/></a>
+</td>
+<td width="209" align="center">
+<a href="deploy/docker-compose.yml"><img src="docs/assets/readme/doc-02.svg" width="209" alt="Docker Compose template"/></a>
+</td>
+<td width="209" align="center">
+<a href="deploy/options.example.json"><img src="docs/assets/readme/doc-03.svg" width="209" alt="Example configuration"/></a>
+</td>
+<td width="210" align="center">
+<a href="tests/integration/README.md"><img src="docs/assets/readme/doc-04.svg" width="210" alt="Integration test infrastructure"/></a>
+</td>
+</tr>
+</table>
 
 ## Roadmap
 

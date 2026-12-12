@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+ width="210" height="88" viewBox="0 0 210 88"
+ font-family="Arial, sans-serif">
+<rect x="3" y="3" width="204" height="82"
+ rx="8" fill="#282D34" stroke="#41464E"/>
+<g transform="translate(14 15)" fill="none"
+ stroke="#B39DDB" stroke-width="1.7"
+ stroke-linecap="round" stroke-linejoin="round">
+<path d="M8 0H16M10 0V9L2 21Q1 24 5 24H19Q23 24 22 21L14 9V0M6 17H18"/><path d="M9 19L12 22L17 17"/>
+</g>
+<text x="14" y="55" font-size="14" font-weight="bold"
+ fill="#E1E6EB">Integration Tests</text>
+<text x="14" y="71" font-size="11"
+ fill="#AAB4BF">Test infrastructure</text>
+<path d="M184 23l8 -8m-8 0h8v8"
+ stroke="#B39DDB" stroke-width="1.5" fill="none"/>
+</svg>
