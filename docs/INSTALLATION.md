@@ -42,7 +42,7 @@ introduces security-oriented defaults, improved
 configuration handling and controlled Docker deployment.
 
 <table width="1012">
-<tr><th width="261">Property</th><th width="751">Value</th></tr>
+<tr><th width="350">Property</th><th width="662">Value</th></tr>
 <tr><td>Target release</td><td>1.0.1</td></tr>
 <tr><td>Runtime</td><td>.NET 8</td></tr>
 <tr><td>Deployment</td><td>Docker Compose</td></tr>
@@ -85,7 +85,7 @@ monitoring.
 
 ### Prepare the repository
 
-```sh
+```bash
 git clone https://github.com/topa-LE/lupusec-mqtt-bridge.git
 cd lupusec-mqtt-bridge
 ```
@@ -95,7 +95,7 @@ intended release.
 
 ### Build the image
 
-```sh
+```bash
 docker build \
   --build-arg VERSION=1.0.1 \
   --tag lupusec-mqtt-bridge:1.0.1 \
@@ -107,7 +107,7 @@ available. Verify its published checksum before import.
 
 ### Prepare local configuration
 
-```sh
+```bash
 cd deploy
 umask 077
 cp -n options.example.json options.json
@@ -124,7 +124,7 @@ certificate fingerprint before starting the bridge.
 
 ### Start the container
 
-```sh
+```bash
 docker compose config --quiet
 docker compose up -d
 ```
@@ -145,31 +145,94 @@ formats are supported.
 
 ### Panel settings
 
-| Parameter | Description |
-|---|---|
-| Lupusec:Url | Required HTTPS panel URL |
-| Lupusec:Login | Panel username |
-| Lupusec:Password | Panel password |
-| Lupusec:CertificateSha256 | Optional SHA-256 certificate fingerprint |
-| Lupusec:MockMode | Development mode; false for normal operation |
+<table width="1012">
+<thead>
+<tr>
+<th width="350" align="left">Parameter</th>
+<th width="662" align="left">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td width="350" align="left">Lupusec:Url</td>
+<td width="662" align="left">Required HTTPS panel URL</td>
+</tr>
+<tr>
+<td width="350" align="left">Lupusec:Login</td>
+<td width="662" align="left">Panel username</td>
+</tr>
+<tr>
+<td width="350" align="left">Lupusec:Password</td>
+<td width="662" align="left">Panel password</td>
+</tr>
+<tr>
+<td width="350" align="left">Lupusec:CertificateSha256</td>
+<td width="662" align="left">Optional SHA-256 certificate fingerprint</td>
+</tr>
+<tr>
+<td width="350" align="left">Lupusec:MockMode</td>
+<td width="662" align="left">Development mode; false for normal operation</td>
+</tr>
+</tbody>
+</table>
 
 ### MQTT settings
 
-| Parameter | Description |
-|---|---|
-| Mqtt:Server | Required broker hostname or address |
-| Mqtt:Port | Broker port; default 1883 |
-| Mqtt:Login | MQTT username, if required |
-| Mqtt:Password | MQTT password, if required |
-| Mqtt:ReadOnly | Disable MQTT control commands; default true |
+<table width="1012">
+<thead>
+<tr>
+<th width="350" align="left">Parameter</th>
+<th width="662" align="left">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td width="350" align="left">Mqtt:Server</td>
+<td width="662" align="left">Required broker hostname or address</td>
+</tr>
+<tr>
+<td width="350" align="left">Mqtt:Port</td>
+<td width="662" align="left">Broker port; default 1883</td>
+</tr>
+<tr>
+<td width="350" align="left">Mqtt:Login</td>
+<td width="662" align="left">MQTT username, if required</td>
+</tr>
+<tr>
+<td width="350" align="left">Mqtt:Password</td>
+<td width="662" align="left">MQTT password, if required</td>
+</tr>
+<tr>
+<td width="350" align="left">Mqtt:ReadOnly</td>
+<td width="662" align="left">Disable MQTT control commands; default true</td>
+</tr>
+</tbody>
+</table>
 
 ### General settings
 
-| Parameter | Default |
-|---|---|
-| PollFrequencyInSeconds | 30 |
-| DiagnosticsEnabled | false |
-| Serilog:MinimumLevel:Default | Information |
+<table width="1012">
+<thead>
+<tr>
+<th width="350" align="left">Parameter</th>
+<th width="662" align="left">Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td width="350" align="left">PollFrequencyInSeconds</td>
+<td width="662" align="left">30</td>
+</tr>
+<tr>
+<td width="350" align="left">DiagnosticsEnabled</td>
+<td width="662" align="left">false</td>
+</tr>
+<tr>
+<td width="350" align="left">Serilog:MinimumLevel:Default</td>
+<td width="662" align="left">Information</td>
+</tr>
+</tbody>
+</table>
 
 The startup validator checks required settings,
 the panel URL, the configured MQTT port and the
@@ -214,7 +277,7 @@ configuring a verified SHA-256 fingerprint.
 
 Inspect the panel certificate:
 
-```sh
+```bash
 PANEL_HOST="panel.example.invalid"
 
 openssl s_client \
@@ -312,7 +375,7 @@ Final Docker runtime validation remains pending.
 
 Inspect the running container:
 
-```sh
+```bash
 docker compose ps
 docker compose logs --tail=100 lupusec-mqtt-bridge
 ```
@@ -330,15 +393,44 @@ Do not activate alarm controls merely to test monitoring.
 
 ## Troubleshooting
 
-| Symptom | Recommended action |
-|---|---|
-| Missing configuration file | Check the bind mount and options.json |
-| Invalid configuration | Correct the named configuration parameter |
-| Certificate validation failure | Verify certificate validity and fingerprint |
-| HTTP 401 | Verify panel credentials and permissions |
-| MQTT connection failure | Check broker address, port and credentials |
-| Missing device states | Inspect panel communication and MQTT messages |
-| Repeated container exits | Stop the container and inspect its logs |
+<table width="1012">
+<thead>
+<tr>
+<th width="350" align="left">Symptom</th>
+<th width="662" align="left">Recommended action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td width="350" align="left">Missing configuration file</td>
+<td width="662" align="left">Check the bind mount and options.json</td>
+</tr>
+<tr>
+<td width="350" align="left">Invalid configuration</td>
+<td width="662" align="left">Correct the named configuration parameter</td>
+</tr>
+<tr>
+<td width="350" align="left">Certificate validation failure</td>
+<td width="662" align="left">Verify certificate validity and fingerprint</td>
+</tr>
+<tr>
+<td width="350" align="left">HTTP 401</td>
+<td width="662" align="left">Verify panel credentials and permissions</td>
+</tr>
+<tr>
+<td width="350" align="left">MQTT connection failure</td>
+<td width="662" align="left">Check broker address, port and credentials</td>
+</tr>
+<tr>
+<td width="350" align="left">Missing device states</td>
+<td width="662" align="left">Inspect panel communication and MQTT messages</td>
+</tr>
+<tr>
+<td width="350" align="left">Repeated container exits</td>
+<td width="662" align="left">Stop the container and inspect its logs</td>
+</tr>
+</tbody>
+</table>
 
 Do not publish unredacted logs or diagnostic archives.
 
@@ -403,18 +495,56 @@ not a replacement for the alarm system itself.
 
 ## Release 1.0.1 Validation
 
-| Validation | Result |
-|---|---|
-| Unit tests | 38/38 passed |
-| Isolated integration phases | 7/7 passed |
-| Final release validation | 6/6 passed |
-| Compiler warnings | 0 |
-| Nested and flat JSON configuration | Passed |
-| Certificate pin rejection | Passed |
-| Read-only MQTT operation | Passed |
-| Disabled diagnostics endpoint | Passed |
-| Production validation | Pending |
-| GitHub publication | Pending |
+<table width="1012">
+<thead>
+<tr>
+<th width="350" align="left">Validation</th>
+<th width="662" align="left">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td width="350" align="left">Unit tests</td>
+<td width="662" align="left">38/38 passed</td>
+</tr>
+<tr>
+<td width="350" align="left">Isolated integration phases</td>
+<td width="662" align="left">7/7 passed</td>
+</tr>
+<tr>
+<td width="350" align="left">Final release validation</td>
+<td width="662" align="left">6/6 passed</td>
+</tr>
+<tr>
+<td width="350" align="left">Compiler warnings</td>
+<td width="662" align="left">0</td>
+</tr>
+<tr>
+<td width="350" align="left">Nested and flat JSON configuration</td>
+<td width="662" align="left">Passed</td>
+</tr>
+<tr>
+<td width="350" align="left">Certificate pin rejection</td>
+<td width="662" align="left">Passed</td>
+</tr>
+<tr>
+<td width="350" align="left">Read-only MQTT operation</td>
+<td width="662" align="left">Passed</td>
+</tr>
+<tr>
+<td width="350" align="left">Disabled diagnostics endpoint</td>
+<td width="662" align="left">Passed</td>
+</tr>
+<tr>
+<td width="350" align="left">Production validation</td>
+<td width="662" align="left">Pending</td>
+</tr>
+<tr>
+<td width="350" align="left">GitHub publication</td>
+<td width="662" align="left">Pending</td>
+</tr>
+</tbody>
+</table>
 
 The integration environment uses a simulated HTTPS alarm panel
 and an isolated MQTT broker. Real hardware validation of release

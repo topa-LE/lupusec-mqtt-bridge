@@ -55,7 +55,7 @@ Read-only mode is an application-level restriction, not a replacement for broker
 
 Clone the repository and build the local image:
 
-```sh
+```bash
 git clone https://github.com/topa-LE/lupusec-mqtt-bridge.git
 cd lupusec-mqtt-bridge
 docker build --build-arg VERSION=1.0.1 -t lupusec-mqtt-bridge:1.0.1 .
@@ -63,7 +63,7 @@ docker build --build-arg VERSION=1.0.1 -t lupusec-mqtt-bridge:1.0.1 .
 
 Prepare the deployment configuration:
 
-```sh
+```bash
 cd deploy
 umask 077
 cp -n options.example.json options.json
@@ -72,7 +72,7 @@ chmod 600 options.json
 
 Edit `options.json` with the panel address, certificate fingerprint and local credentials before starting the bridge.
 
-```sh
+```bash
 docker compose config --quiet
 docker compose up -d
 docker compose ps
@@ -128,7 +128,7 @@ Release 1.0.1 passed 38 unit tests and seven isolated integration test phases.
 
 The integration tests verify both configuration formats, MQTT publications, disabled command subscriptions, disabled diagnostics and rejection of an incorrect certificate fingerprint.
 
-```sh
+```bash
 dotnet test src/Lupusec2Mqtt.Tests/Lupusec2Mqtt.Tests.csproj
 bash tests/integration/run-tests.sh lupusec-mqtt-bridge:1.0.1
 ```
